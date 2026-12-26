@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absensi Kehadiran - Pengajian MT/MS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="public">
+<header class="hero pattern">
+  <p class="arab" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+  <h1>Absensi Kehadiran</h1>
+  <p id="kegiatan">Pengajian MT/MS</p>
+  <div class="hero-clock" data-clock></div>
+  <p class="small"><span data-date></span> · <span data-hijri></span></p>
+</header>
+<main class="form-wrap">
+  <section class="card success" id="sukses" hidden>
+    <div class="tick">✓</div>
+    <h2>Jazakumullahu khairan</h2>
+    <p id="pesan"></p>
+    <p class="muted">Semoga ilmunya barokah dan bermanfaat.</p>
+    <a class="btn primary" href="/">Isi absen berikutnya</a>
+  </section>
+  <form class="card" id="form">
+    <h2>Assalamu'alaikum</h2>
+    <p class="muted">Silakan isi daftar hadir berikut.</p>
+    <div class="alert" role="alert" id="galat" hidden></div>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label for="nama">Nama lengkap</label>
+    <input id="nama" name="nama" required maxlength="60" autocomplete="name">
+    <label for="kelompok">Nama kelompok</label>
+    <input id="kelompok" name="kelompok" required maxlength="40">
+    <fieldset><legend>Desa</legend><div class="chips"><label><input type="radio" name="desa" value="BM1" required><span>BM1</span></label><label><input type="radio" name="desa" value="BM2" required><span>BM2</span></label><label><input type="radio" name="desa" value="Takengon" required><span>Takengon</span></label></div></fieldset>
+    <fieldset><legend>Status</legend><div class="chips"><label><input type="radio" name="status" value="MT" required><span>MT</span></label><label><input type="radio" name="status" value="MS" required><span>MS</span></label></div></fieldset>
+    <label>Jam hadir <small class="muted">(otomatis, WIB)</small></label>
+    <input data-jam readonly>
+    <fieldset><legend>Kesemangatan</legend><div class="chips two"><label><input type="radio" name="semangat" value="4" required><span>Sangat Semangat</span></label><label><input type="radio" name="semangat" value="3" required><span>Semangat</span></label><label><input type="radio" name="semangat" value="2" required><span>Cukup</span></label><label><input type="radio" name="semangat" value="1" required><span>Kurang</span></label></div></fieldset>
+    <label for="catatan">Catatan <small class="muted">(boleh dikosongkan)</small></label>
+    <input id="catatan" name="catatan" maxlength="200">
+    <button class="btn primary block">Kirim Kehadiran</button>
+  </form>
+  <p class="foot"><a href="/admin.html">Masuk Admin</a></p>
+</main>
+<script src="/assets/app.js"></script>
+<script src="/assets/form.js"></script>
+</body>
+</html>
