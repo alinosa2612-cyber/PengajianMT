@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - Pengajian MT/MS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<script>try{if(localStorage.getItem('tema')==='gelap')document.documentElement.classList.add('dark')}catch(e){}</script>
+<div id="login" class="public login pattern" hidden>
+  <main class="form-wrap"><form class="card" id="loginForm">
+    <h2>Admin Pengajian MT/MS</h2>
+    <div class="alert" id="loginGalat" hidden></div>
+    <label for="pw">Kata sandi</label>
+    <input id="pw" type="password" name="password" required autocomplete="current-password">
+    <button class="btn primary block">Masuk</button>
+    <p class="foot"><a href="/">Kembali ke form absen</a></p>
+  </form></main>
+</div>
+<div id="app" class="admin" hidden>
+<aside class="side">
+  <div class="brand"><span class="logo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.5 4.5L19 5l-1.5 4.500L22 12l-4.500 2.500L19 19l-4.500-1.500L12 22l-2.500-4.500L5 19l1.500-4.500L2 12l4.500-2.500L5 5l4.500 1.500z"/></svg></span><div><b>Pengajian MT/MS</b><small>Absensi Kehadiran</small></div></div>
+  <nav><h6>UTAMA</h6><a href="#dashboard" data-page="dashboard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Dashboard</a><h6>KEHADIRAN</h6><a href="#data" data-page="data"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M18 15c3 .5 4 3 4 6"/></svg>Data Kehadiran</a><a href="#rekap" data-page="rekap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg>Rekap Peserta</a><h6>SISTEM</h6><a href="#pengaturan" data-page="pengaturan"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Pengaturan</a><a href="/" target="_blank"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg>Buka Form Absen</a></nav>
+  <div class="side-card pattern">
+    <span class="live">Live</span>
+    <small>Kalender Hijriah</small><b data-hijri></b>
+    <small><span id="tersimpan">0</span> data tersimpan di server</small>
+    <button class="btn teal" id="unduhSemua">Unduh Semua Data</button>
+  </div>
+</aside>
+<div class="main">
+  <header class="top">
+    <button class="round menu-btn" type="button" data-menu aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <form class="search" id="cariForm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cari" placeholder="Cari nama atau kelompok..." aria-label="Cari"><kbd>Ctrl K</kbd></form>
+    <button class="round" type="button" data-theme aria-label="Mode gelap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></svg></button>
+    <div class="profile"><span class="avatar">AD</span><span><b>Admin</b><small>Panitia Pengajian</small></span><button class="link" id="keluar">Keluar</button></div>
+  </header>
+  <div class="content">
+    <div class="head">
+      <div><h1 id="judul">Dashboard</h1><p class="muted">Assalamu'alaikum, ringkasan kehadiran <span id="kegiatan"></span>.</p></div>
+      <div class="actions" id="aksi">
+        <button class="btn primary" id="unduh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Unduh Laporan</button>
+        <a class="btn outline" href="#data"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M18 15c3 .5 4 3 4 6"/></svg>Data Kehadiran</a>
+      </div>
+    </div>
+    <div class="notice" id="notice" hidden></div>
+    <form class="filter" id="filter">
+      <label>Dari <input type="date" name="dari"></label>
+      <label>Sampai <input type="date" name="sampai"></label>
+      <label>Desa <select name="desa"><option value="">Semua</option><option>BM1</option><option>BM2</option><option>Takengon</option></select></label>
+      <label>Status <select name="status"><option value="">Semua</option><option>MT</option><option>MS</option></select></label>
+      <button class="btn teal">Tampilkan</button>
+    </form>
+    <div id="isi"></div>
+    <section class="panel narrow" id="setPanel" hidden>
+      <form id="setForm">
+        <label for="kg">Nama kegiatan (tampil di form)</label><input id="kg" name="kegiatan" maxlength="100">
+        <label for="jb">Batas jam tepat waktu (WIB)</label><input id="jb" type="time" name="jam_batas" required>
+        <label for="tg">Target jumlah hadir per pertemuan (0 = tidak dipakai)</label><input id="tg" type="number" min="0" name="target">
+        <button class="btn primary">Simpan</button>
+      </form>
+    </section>
+  </div>
+</div>
+</div>
+<script src="/assets/app.js"></script>
+<script src="/assets/admin.js"></script>
+</body>
+</html>
